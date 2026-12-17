@@ -11,6 +11,8 @@ Desk, room and parking booking for one company, running on your own Cloudflare a
 
 No servers, no external database. Free for a small office: Workers and D1 free tiers, and Access is free up to 50 users.
 
+**[See it in pictures, try the map editor demo and read the setup guide](https://office-management.flozzydev.workers.dev)**
+
 ![Floor map with today's bookings](docs/screenshots/floor-map.png)
 
 | Booking a desk | Map Builder |

@@ -1,0 +1,68 @@
+/* ============================================
+   Background Patterns
+   ============================================
+
+   Graph paper and other decorative backgrounds
+   used throughout the admin application.
+
+   ============================================ */
+
+/* Standard graph paper - uses CSS variables for theme support */
+.bg-graph-paper {
+	background-color: var(--grid-bg);
+	background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+	background-size: 24px 24px;
+}
+
+/* Subtle version with smaller grid */
+.bg-graph-paper-subtle {
+	background-color: var(--grid-bg);
+	background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+	background-size: 20px 20px;
+}
+
+/* Graph-paper lines only — no background fill, for layered scenes
+   (the standard .bg-graph-paper paints an opaque background color). */
+.bg-graph-paper-lines {
+	background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+	background-size: 24px 24px;
+}
+
+/* Paper-grain texture (ported from the marketing site's body::before).
+   Apply per-surface, intentionally NOT global — a fixed multiply overlay
+   above MapPage's WebGL canvas would force full-screen blending every frame. */
+.paper-grain {
+	pointer-events: none;
+	opacity: 0.045;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fading graph paper - fixed height for consistency */
+.bg-graph-paper-fade {
+	position: relative;
+}
+
+.bg-graph-paper-fade::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 400px;
+	background-color: var(--grid-bg);
+	background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+	background-size: 24px 24px;
+	mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%),
+		linear-gradient(to left, transparent 0%, black 50%);
+	mask-composite: intersect;
+	-webkit-mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%),
+		linear-gradient(to left, transparent 0%, black 50%);
+	-webkit-mask-composite: source-in;
+	pointer-events: none;
+	z-index: 0;
+}

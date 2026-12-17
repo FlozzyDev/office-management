@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ============================================
+   Project site palette
+   ============================================
+
+   Warm and cozy:
+   Deep grove greens, warm creams, Fraunces display serif,
+   navy CTA accent, subtle paper-grain texture.
+
+   ============================================ */
+
+/* Fraunces — self-hosted variable font (wght 400–700 + opsz/SOFT/WONK axes).
+   SIL Open Font License. */
+@font-face {
+	font-family: "Fraunces";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/fonts/fraunces-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+		U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Fraunces";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/fonts/fraunces-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+		U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+	/* Cream — page background + warm neutrals */
+	--color-cream: #f5f0e4;
+	--color-cream-dark: #f1ead7;
+	--color-cream-border: #e5dfd0;
+
+	/* Cream on green — text/surfaces sitting on grove/forest bands */
+	--color-cream-bright: #f7f3ea;
+	--color-cream-muted: #e6ecdf;
+
+	/* Sage — accent green / active states / checkmarks */
+	--color-sage: #5c9069;
+	--color-sage-dark: #3f6b4b;
+	--color-sage-light: #ecefe2;
+	--color-sage-mid: #cfe0d3;
+
+	/* Grove — deep green section bands (hero, final CTA, social band) */
+	--color-grove: #6f8e72;
+	--color-grove-soft: #7e9a80;
+
+	/* Forest — darkest greens (cost band base, footer) */
+	--color-forest: #2f3d31;
+	--color-forest-soft: #3a4a3c;
+
+	/* Navy — CTA buttons + focus rings */
+	--color-navy: #34536a;
+	--color-navy-dark: #294256;
+
+	/* Text scale */
+	--color-text: #2d2a25;
+	--color-text-muted: #5d574c;
+	--color-text-light: #9a9284;
+
+	/* Surfaces */
+	--color-white: #fbf8f0;
+
+	/* Status (minimal — only what the site uses) */
+	--color-success: #3f6b4b;
+	--color-success-light: #ecefe2;
+	--color-warning: #b8893a;
+	--color-warning-light: #f5ecd9;
+	--color-error: #a85e45;
+	--color-error-light: #f3e3dc;
+
+	/* Semantic mappings — drives the shadcn ui/ primitives */
+	--color-background: var(--color-cream);
+	--color-foreground: var(--color-text);
+	--color-card: var(--color-white);
+	--color-card-foreground: var(--color-text);
+	--color-popover: var(--color-white);
+	--color-popover-foreground: var(--color-text);
+	--color-muted: var(--color-cream-dark);
+	--color-muted-foreground: var(--color-text-muted);
+	--color-accent: var(--color-sage-light);
+	--color-accent-foreground: var(--color-sage-dark);
+	--color-border: var(--color-cream-border);
+	--color-input: var(--color-cream-border);
+	--color-ring: var(--color-navy);
+	--color-primary: var(--color-navy);
+	--color-primary-foreground: #ffffff;
+	--color-secondary: var(--color-cream-dark);
+	--color-secondary-foreground: var(--color-text);
+	--color-destructive: var(--color-error);
+	--color-destructive-foreground: var(--color-white);
+
+	/* Radius — reference uses 10/12/16 */
+	--radius-sm: 0.375rem;
+	--radius-md: 0.625rem; /* 10px — stop cards, CTA */
+	--radius-lg: 0.75rem; /* 12px — addon cards */
+	--radius-xl: 1rem; /* 16px — detail card, comparison table */
+	--radius-full: 9999px;
+
+	/* Fonts — Fraunces for headlines, system-ui for body */
+	--font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+	--font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+		Arial, sans-serif;
+
+	/* Animations */
+	--animate-pop: pop 0.4s cubic-bezier(0.2, 1.3, 0.5, 1);
+}
+
+/* Dust poof when a piece lands (homepage setup sandbox) — each particle sets
+   its own drift through --poof-dx / --poof-dy. */
+@keyframes sandbox-poof {
+	from {
+		translate: 0 0;
+		scale: 1;
+		opacity: 0.5;
+	}
+	to {
+		translate: var(--poof-dx) var(--poof-dy);
+		scale: 1.8;
+		opacity: 0;
+	}
+}
+
+/* Placed-furniture pop-in (homepage setup sandbox) */
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: scale(0.2) translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* ----------------------------------------
+   Base — inside @layer base so Tailwind utility
+   classes (text-white, font-sans, …) can override.
+   ---------------------------------------- */
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		background-color: var(--color-cream);
+		color: var(--color-text);
+		font-size: 16px;
+		line-height: 1.625;
+	}
+
+	/* Paper-grain texture — fixed fractal-noise overlay at 4.5% multiply.
+	   Sits above section backgrounds but
+	   below anything with its own stacking context (sticky headers, modals). */
+	body::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 1;
+		opacity: 0.045;
+		mix-blend-mode: multiply;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+
+	/* Display headlines — Fraunces, soft + wonky axes */
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-serif);
+		font-weight: 540;
+		font-variation-settings: "SOFT" 92, "WONK" 1;
+		letter-spacing: -0.005em;
+		color: var(--color-text);
+		line-height: 1.15;
+	}
+
+	h1 {
+		font-size: 2.25rem; /* 36px — hero overrides with clamp() */
+	}
+
+	h2 {
+		font-size: 1.75rem; /* 28px */
+	}
+
+	h3 {
+		font-size: 1.375rem; /* 22px */
+	}
+
+	/* Pointer cursor on all interactive buttons + details summaries.
+	   Chrome/Firefox don't do this by default; Safari/macOS does. Site-wide
+	   rule so we never miss an individual component. */
+	button:not(:disabled),
+	summary {
+		cursor: pointer;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* ----------------------------------------
+   Component classes — @layer components so
+   utilities can override (e.g. .eyebrow +
+   text-cream-muted on green bands).
+   ---------------------------------------- */
+@layer components {
+	/* Display face for non-heading text (card titles inside buttons, prices,
+	   brand marks) — same Fraunces axes as h1–h6. */
+	.font-display {
+		font-family: var(--font-serif);
+		font-variation-settings: "SOFT" 92, "WONK" 1;
+		letter-spacing: -0.005em;
+	}
+
+	/* Eyebrow — uppercase section/tier label. Green on light backgrounds;
+	   components on green bands override with text-cream-muted. */
+	.eyebrow {
+		font-family: var(--font-sans);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--color-sage-dark);
+	}
+
+	/* Hero gradient — warm white fading to cream */
+	.bg-hero-gradient {
+		background: linear-gradient(180deg, var(--color-white) 0%, var(--color-cream) 100%);
+	}
+}
+
+/* Quiet shadow override — intentionally UNLAYERED so it beats the built-in
+   shadow-sm utility (kept from prior cleanup). */
+.shadow-sm {
+	box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+}

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* ============================================
+   Design System - Modular CSS
+   ============================================
+
+   This file imports all design system modules.
+   Each module handles a specific concern:
+
+   - _tokens.css     : Design tokens (@theme block)
+   - _modes.css      : Theme mode variables
+   - _base.css       : Base element styles
+   - _layout.css     : Admin layout grid
+   - _backgrounds.css: Graph paper patterns
+   - _animations.css : Keyframe animations
+   - _utilities.css  : Custom utility classes
+
+   ============================================ */
+
+@import "./_tokens.css";
+@import "./_modes.css";
+@import "./_layout-tokens.css";
+@import "./_base.css";
+@import "./_layout.css";
+@import "./_backgrounds.css";
+@import "./_animations.css";
+@import "./_utilities.css";

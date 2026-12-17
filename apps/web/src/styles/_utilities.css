@@ -1,0 +1,110 @@
+/* ============================================
+   Utility Classes
+   ============================================
+
+   Custom utility classes that extend Tailwind.
+
+   ============================================ */
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* Page-shell helpers — sit below the fixed top nav. */
+.h-page {
+	height: calc(100vh - var(--topnav-h));
+}
+
+.min-h-page {
+	min-height: calc(100vh - var(--topnav-h));
+}
+
+.max-h-page {
+	max-height: calc(100vh - var(--topnav-h));
+}
+
+.h-topnav {
+	height: var(--topnav-h);
+}
+
+/* Cap data-dense layouts on ultrawide monitors. */
+.max-w-content {
+	max-width: var(--content-max-w);
+}
+
+/* Eyebrow label — small tracked-uppercase sage tag above headings. */
+.eyebrow {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-pop-700);
+}
+
+/* Focus ring using pop color */
+.focus-ring {
+	outline: none;
+}
+
+.focus-ring:focus-visible {
+	box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+}
+
+/* ============================================
+   SVG Map Hover Styles
+   ============================================
+
+   CSS-only hover effects for map elements.
+   More efficient than React state-driven hover.
+
+   ============================================ */
+
+/* Space visual hover - show dashed border on hover */
+.map-space-visual .map-space-hover-rect {
+	opacity: 0;
+	transition: opacity 150ms ease-out;
+}
+
+.map-space-visual:hover .map-space-hover-rect {
+	opacity: 1;
+}
+
+/* Section hover - slightly darken fill on hover */
+.interactive-section .section-path {
+	transition: opacity 150ms ease-out;
+}
+
+.interactive-section:hover .section-path {
+	opacity: 0.8;
+}
+
+/* ============================================
+   Flip Card Utilities
+   ============================================
+
+   CSS utilities for 3D card flip animations.
+   Used by ReservationCard component.
+
+   ============================================ */
+
+.perspective-1000 {
+	perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+	transform-style: preserve-3d;
+}
+
+.backface-hidden {
+	backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+	transform: rotateY(180deg);
+}

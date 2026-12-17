@@ -1,0 +1,12 @@
+{
+	"name": "@app/tailwind-config",
+	"version": "0.1.0",
+	"private": true,
+	"main": "tailwind.config.ts",
+	"exports": {
+		".": "./tailwind.config.ts"
+	},
+	"devDependencies": {
+		"tailwindcss": "^4.2.1"
+	}
+}

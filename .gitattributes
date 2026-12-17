@@ -1,0 +1,7 @@
+# Every text file is LF in the repo AND on disk, on every OS.
+#
+# Biome formats with LF. With a global core.autocrlf=true, each checkout
+# (merge, pull, switch) rewrote files as CRLF, the next format pass put them
+# back to LF, and git then listed every one of them as modified while
+# `git diff` showed nothing. This attribute overrides autocrlf for this repo.
+* text=auto eol=lf

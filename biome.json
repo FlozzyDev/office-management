@@ -1,0 +1,67 @@
+{
+	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"formatter": {
+		"enabled": true,
+		"useEditorconfig": true,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineWidth": 100
+	},
+	"organizeImports": {
+		"enabled": false
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true,
+			"suspicious": {
+				"noExplicitAny": "off",
+				"noArrayIndexKey": "off"
+			},
+			"correctness": {
+				"noUnusedImports": "off",
+				"noUnusedFunctionParameters": "warn",
+				"noUnusedVariables": "warn",
+				"useExhaustiveDependencies": {
+					"level": "error",
+					"options": {
+						"hooks": [{ "name": "useSharedValue", "stableResult": true }]
+					}
+				}
+			},
+			"style": {
+				"noNonNullAssertion": "warn",
+				"useTemplate": "warn"
+			},
+			"a11y": {
+				"noSvgWithoutTitle": "warn",
+				"noLabelWithoutControl": "warn"
+			},
+			"complexity": {
+				"noForEach": "warn"
+			}
+		}
+	},
+	"files": {
+		"ignore": [
+			"**/.next/**",
+			"**/node_modules/**",
+			"**/dist/**",
+			"**/.turbo/**",
+			"**/coverage/**",
+			"**/*.generated.json",
+			"apps/worker/migrations/meta/**"
+		]
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double",
+			"semicolons": "always"
+		}
+	},
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"defaultBranch": "main"
+	}
+}

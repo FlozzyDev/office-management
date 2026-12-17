@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
+*.log
+
+# cf-admin: each person's own account settings and change history
+cf-admin/config.json
+cf-admin/requests/
+cf-admin/log.jsonl

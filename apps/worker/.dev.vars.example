@@ -1,0 +1,35 @@
+# Copy to .dev.vars for `wrangler dev`. In production set these with
+# `wrangler secret put NAME` (secrets) or in wrangler.jsonc "vars".
+
+# Local only: with Access not configured, requests to localhost are signed in
+# as this email. Ignored when ACCESS_AUD and ACCESS_TEAM_DOMAIN are set.
+DEV_AUTH_EMAIL=owner@example.com
+
+# This email gets the Owner role on first login.
+OWNER_EMAIL=owner@example.com
+
+# Public address of the app, used in links in emails and Slack messages.
+APP_URL=http://localhost:8787
+
+# Cloudflare Access. Leave empty locally.
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+
+# Signs QR check-in codes. Any long random string (openssl rand -hex 32).
+QR_SIGNING_SECRET=dev-qr-secret-change-me
+
+# Optional: email through Resend. Needs a verified sending domain.
+RESEND_API_KEY=
+EMAIL_FROM=
+
+# Optional: Google Calendar sync for meeting rooms. GOOGLE_SA_KEY is the
+# service account JSON key on one line; GOOGLE_BOT_USER is the Workspace user
+# it acts as.
+GOOGLE_SA_KEY=
+GOOGLE_BOT_USER=
+# Optional: the Workspace admin used to list room resources. Falls back to
+# GOOGLE_BOT_USER.
+GOOGLE_ADMIN_USER=
+
+# Optional: Slack notifications (bot token starting with xoxb-).
+SLACK_BOT_TOKEN=

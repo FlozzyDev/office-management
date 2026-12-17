@@ -1,0 +1,63 @@
+/* ============================================
+   Layout Tokens
+   ============================================
+
+   Single source of truth for page-shell sizing.
+
+   - Topnav height — used by every page that sits under TopNavLayout.
+   - Sidebar widths — left/right detail panels and overlay sidebars.
+   - Maps panel insets — canvas-fit math reads these at runtime via
+     `lib/layout-tokens.ts` so the auto-fit grid responds to media queries.
+
+   Breakpoints match Tailwind's defaults (xl=1280, 2xl=1536) plus a custom
+   3xl=1920 for ultrawide monitors. Sidebars grow with the viewport so a
+   sidebar that's 25% of a 13" laptop stops being 8% of a 4K display.
+
+   Pair every change here with a matching update in lib/layout-tokens.ts.
+
+   ============================================ */
+
+:root {
+	--topnav-h: 4.25rem;
+
+	--sidebar-w: 18rem;
+	--sidebar-w-collapsed: 3rem;
+
+	--sidebar-detail-w: 20rem;
+	--sidebar-settings-w: 30rem;
+
+	--maps-panel-inset-detail: 22rem;
+	--maps-panel-inset-settings: 32rem;
+
+	--content-max-w: 100rem;
+}
+
+@media (min-width: 1280px) {
+	:root {
+		--sidebar-w: 20rem;
+		--sidebar-detail-w: 22rem;
+		--sidebar-settings-w: 32rem;
+		--maps-panel-inset-detail: 24rem;
+		--maps-panel-inset-settings: 34rem;
+	}
+}
+
+@media (min-width: 1536px) {
+	:root {
+		--sidebar-w: 22rem;
+		--sidebar-detail-w: 24rem;
+		--sidebar-settings-w: 34rem;
+		--maps-panel-inset-detail: 26rem;
+		--maps-panel-inset-settings: 36rem;
+	}
+}
+
+@media (min-width: 1920px) {
+	:root {
+		--sidebar-w: 24rem;
+		--sidebar-detail-w: 26rem;
+		--sidebar-settings-w: 36rem;
+		--maps-panel-inset-detail: 28rem;
+		--maps-panel-inset-settings: 38rem;
+	}
+}

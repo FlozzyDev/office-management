@@ -1,0 +1,39 @@
+{
+	"name": "office-management",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"packageManager": "pnpm@10.16.1",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"dev": "pnpm --filter @app/web exec vite build && pnpm --filter @app/worker dev",
+		"dev:worker": "pnpm --filter @app/worker dev",
+		"dev:web": "pnpm --filter @app/web dev",
+		"db:migrate:local": "pnpm --filter @app/worker db:migrate:local",
+		"seed:local": "node scripts/seed-local.mjs",
+		"e2e": "pnpm --filter @app/e2e e2e",
+		"build": "pnpm --filter @app/web build",
+		"build:library": "node scripts/build-library.mjs",
+		"lint": "biome lint .",
+		"format": "biome format . --write",
+		"format:check": "biome format .",
+		"typecheck": "pnpm -r typecheck",
+		"test": "pnpm -r test",
+		"test:cf-admin": "node --test cf-admin/guard.test.mjs",
+		"check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:cf-admin"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "1.9.4",
+		"typescript": "^5.8.3",
+		"vitest": "^4.1.11"
+	},
+	"pnpm": {
+		"overrides": {
+			"react": "19.2.4",
+			"react-dom": "19.2.4"
+		},
+		"onlyBuiltDependencies": ["@biomejs/biome", "esbuild", "workerd"]
+	}
+}

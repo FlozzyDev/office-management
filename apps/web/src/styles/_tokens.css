@@ -1,0 +1,230 @@
+/* ============================================
+   COZY1.0 Design Tokens
+   ============================================
+
+   Warm, organic design system.
+   Sage green primary, terracotta danger,
+   amber warning, teal success.
+
+   ============================================ */
+
+@theme {
+	/* ----------------------------------------
+	   Structural Tokens
+	   ---------------------------------------- */
+	--color-ink: #2a2925;
+	--color-slate-400: #9c9a93;
+	--color-slate-500: #7a7a72;
+	--color-slate-600: #6b6963;
+	--color-slate-700: #4a4843;
+	--color-mist: #fafbf6;
+	--color-paper: #ffffff;
+	--color-hairline: #eaebe6;
+
+	/* ----------------------------------------
+	   Brand Colors (Static sage green)
+	   ---------------------------------------- */
+	--color-brand-primary: var(--brand-primary, #5c9069);
+	--color-brand-secondary: var(--brand-secondary, #3b6044);
+	--color-brand-accent: var(--brand-accent, #4a7a55);
+	--color-brand-pop: var(--brand-pop, #5c9069);
+	--color-brand-neutral: var(--brand-neutral, #7a7a72);
+
+	/* ----------------------------------------
+	   Semantic Colors (Derived from mode)
+	   ---------------------------------------- */
+	--color-background: var(--bg, #fafbf6);
+	--color-foreground: var(--fg, #2a2925);
+	--color-card: var(--card-bg, #ffffff);
+	--color-card-foreground: var(--card-fg, #2a2925);
+	--color-popover: var(--popover-bg, #ffffff);
+	--color-popover-foreground: var(--popover-fg, #2a2925);
+	--color-muted: var(--muted-bg, #f5f4f0);
+	--color-muted-foreground: var(--muted-fg, #6b6963);
+	--color-accent: var(--accent-bg, #edf3ee);
+	--color-accent-foreground: var(--accent-fg, #3b6044);
+
+	/* Sidebar — Light with sage active */
+	--color-sidebar: var(--sidebar-bg, #ffffff);
+	--color-sidebar-foreground: var(--sidebar-fg, #2a2925);
+	--color-sidebar-muted: var(--sidebar-muted, #9c9a93);
+	--color-sidebar-accent: var(--sidebar-accent, #edf3ee);
+	--color-sidebar-hover: var(--sidebar-hover-bg, #dde9df);
+	--color-sidebar-hover-foreground: var(--sidebar-hover-fg, #3b6044);
+
+	/* Interactive */
+	--color-border: var(--border, #eaebe6);
+	--color-input: var(--input-bg, #ffffff);
+	--color-ring: var(--ring, #5c9069);
+
+	/* Grid/canvas */
+	--color-grid-bg: var(--grid-bg, #fafbf6);
+	--color-grid-line: var(--grid-line, rgba(42, 41, 37, 0.06));
+
+	/* Toggle switches */
+	--color-toggle-knob: var(--toggle-knob, #ffffff);
+	--color-toggle-track-off: var(--toggle-track-off, #d6d3cc);
+
+	/* Neutral badges */
+	--color-badge-neutral: var(--badge-neutral-bg, #f5f4f0);
+	--color-badge-neutral-foreground: var(--badge-neutral-fg, #4a4843);
+
+	/* Spinners */
+	--color-spinner-track: var(--spinner-track, #d6d3cc);
+	--color-spinner-indicator: var(--spinner-indicator, #2a2925);
+
+	/* Pop contrast (light text on sage) */
+	--color-pop-contrast: var(--pop-contrast, #ffffff);
+
+	/* Status Colors — COZY1.0 */
+	--color-success: #3e8a7e;
+	--color-success-foreground: #ffffff;
+	--color-destructive: #a85e45;
+	--color-destructive-foreground: #ffffff;
+	--color-warning: #daa14a;
+	--color-warning-foreground: #ffffff;
+
+	/* Priority Colors */
+	--color-priority-high: #a85e45;
+	--color-priority-high-foreground: #ffffff;
+	--color-priority-medium: #daa14a;
+	--color-priority-medium-foreground: #ffffff;
+	--color-priority-low: #3e8a7e;
+	--color-priority-low-foreground: #ffffff;
+
+	/* Pop color shades (Sage green scale) */
+	--color-pop-50: #f0f7f1;
+	--color-pop-100: #dde9df;
+	--color-pop-200: #bdd4c1;
+	--color-pop-300: #96bb9e;
+	--color-pop-400: #7aad85;
+	--color-pop-500: #5c9069;
+	--color-pop-600: #4a7a55;
+	--color-pop-700: #3b6044;
+
+	/* Primary — semantic alias of the sage scale.
+	   `pop` is the literal color scale; `primary` is the brand-action role.
+	   They resolve to the same values today; keeping the alias means call sites
+	   using `border-primary`, `text-primary-500`, `focus:ring-primary-500/20`,
+	   etc., resolve correctly instead of falling back to currentColor. */
+	--color-primary: #5c9069;
+	--color-primary-50: #f0f7f1;
+	--color-primary-100: #dde9df;
+	--color-primary-200: #bdd4c1;
+	--color-primary-300: #96bb9e;
+	--color-primary-400: #7aad85;
+	--color-primary-500: #5c9069;
+	--color-primary-600: #4a7a55;
+	--color-primary-700: #3b6044;
+	--color-primary-foreground: #ffffff;
+
+	/* Orange shades (Amber scale) */
+	--color-orange-50: #fdf8ee;
+	--color-orange-100: #faefd7;
+	--color-orange-200: #f4ddaf;
+	--color-orange-300: #ecc87e;
+	--color-orange-400: #e3b05a;
+	--color-orange-500: #daa14a;
+	--color-orange-600: #c08b37;
+	--color-orange-700: #9e702c;
+
+	/* Red shades (Terracotta scale) */
+	--color-red-50: #fbf3f0;
+	--color-red-100: #f5e1da;
+	--color-red-200: #ebc8bb;
+	--color-red-300: #d9a593;
+	--color-red-400: #c4826c;
+	--color-red-500: #a85e45;
+	--color-red-600: #8e4d38;
+	--color-red-700: #743e2d;
+
+	/* Green shades (Teal scale) */
+	--color-green-50: #eff7f5;
+	--color-green-100: #d5ebe7;
+	--color-green-200: #b0d8d1;
+	--color-green-300: #82c0b5;
+	--color-green-400: #5da69a;
+	--color-green-500: #3e8a7e;
+	--color-green-600: #327168;
+	--color-green-700: #275852;
+
+	/* Blue shades (Warm blue) */
+	--color-blue-50: #f0f5f8;
+	--color-blue-100: #d9e6ee;
+	--color-blue-200: #bdcfdc;
+	--color-blue-300: #9ab5c8;
+	--color-blue-400: #7ba0b8;
+	--color-blue-500: #5b8fa8;
+	--color-blue-600: #49748a;
+	--color-blue-700: #385a6c;
+
+	/* Yellow shades (mapped to sage green — COZY1.0 has no yellow) */
+	--color-yellow-50: #f0f7f1;
+	--color-yellow-100: #dde9df;
+	--color-yellow-200: #bdd4c1;
+	--color-yellow-300: #96bb9e;
+	--color-yellow-400: #7aad85;
+	--color-yellow-500: #5c9069;
+	--color-yellow-600: #4a7a55;
+	--color-yellow-700: #3b6044;
+
+	/* Amber shades (mapped to orange — use orange-* directly) */
+	--color-amber-50: #fdf8ee;
+	--color-amber-100: #faefd7;
+	--color-amber-200: #f4ddaf;
+	--color-amber-300: #ecc87e;
+	--color-amber-400: #e3b05a;
+	--color-amber-500: #daa14a;
+	--color-amber-600: #c08b37;
+	--color-amber-700: #9e702c;
+
+	/* Slate shades (mapped to warm gray) */
+	--color-slate-50: #fafbf6;
+	--color-slate-100: #f5f4f0;
+	--color-slate-200: #eaebe6;
+	--color-slate-300: #d6d3cc;
+
+	/* Emerald shades (mapped to teal) */
+	--color-emerald-50: #eff7f5;
+	--color-emerald-100: #d5ebe7;
+	--color-emerald-200: #b0d8d1;
+	--color-emerald-300: #82c0b5;
+	--color-emerald-400: #5da69a;
+	--color-emerald-500: #3e8a7e;
+	--color-emerald-600: #327168;
+	--color-emerald-700: #275852;
+
+	/* Rose shades (mapped to terracotta) */
+	--color-rose-50: #fbf3f0;
+	--color-rose-100: #f5e1da;
+	--color-rose-200: #ebc8bb;
+	--color-rose-300: #d9a593;
+	--color-rose-400: #c4826c;
+	--color-rose-500: #a85e45;
+	--color-rose-600: #8e4d38;
+	--color-rose-700: #743e2d;
+
+	/* Warm gray scale */
+	--color-gray-50: #fafbf6;
+	--color-gray-100: #f5f4f0;
+	--color-gray-200: #eaebe6;
+	--color-gray-300: #d6d3cc;
+	--color-gray-400: #9c9a93;
+	--color-gray-500: #7a7a72;
+	--color-gray-600: #6b6963;
+	--color-gray-700: #4a4843;
+	--color-gray-800: #34322e;
+	--color-gray-900: #2a2925;
+	--color-gray-950: #121110;
+
+	/* Border radius — COZY1.0 (slightly larger) */
+	--radius-sm: 6px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-2xl: 1rem;
+	--radius-full: 9999px;
+
+	/* Font */
+	--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

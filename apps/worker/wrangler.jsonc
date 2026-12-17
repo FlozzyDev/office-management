@@ -1,0 +1,38 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "office",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"preview_urls": false,
+	"assets": {
+		"directory": "../web/dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": ["/api/*"]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "office",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [{ "binding": "FILES", "bucket_name": "office-files" }],
+	"durable_objects": {
+		"bindings": [{ "name": "FLOOR_ROOM", "class_name": "FloorRoom" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["FloorRoom"] }],
+	"queues": {
+		"producers": [{ "binding": "JOBS", "queue": "office-jobs" }],
+		"consumers": [{ "queue": "office-jobs", "max_batch_size": 10, "max_retries": 5 }]
+	},
+	"triggers": { "crons": ["*/5 * * * *"] },
+	"vars": {
+		"ACCESS_TEAM_DOMAIN": "",
+		"ACCESS_AUD": "",
+		"OWNER_EMAIL": "",
+		"APP_URL": ""
+	}
+}

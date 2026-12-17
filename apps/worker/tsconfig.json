@@ -1,0 +1,11 @@
+{
+	"extends": "@app/tsconfig/base.json",
+	"compilerOptions": {
+		"types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types"],
+		"incremental": false,
+		"declaration": false,
+		"declarationMap": false
+	},
+	"include": ["src", "test", "bench", "*.ts"],
+	"exclude": ["node_modules"]
+}

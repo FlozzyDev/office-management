@@ -1,0 +1,66 @@
+/* ============================================
+   COZY1.0 Mode Variables
+   ============================================
+
+   Single warm theme — no dark mode.
+   Sage green primary, warm off-white backgrounds.
+
+   ============================================ */
+
+:root {
+	--mode: light;
+
+	/* Brand — Sage green */
+	--brand-primary: #5c9069;
+	--brand-secondary: #3b6044;
+	--brand-accent: #4a7a55;
+	--brand-pop: #5c9069;
+	--brand-neutral: #7a7a72;
+
+	/* Semantic backgrounds */
+	--bg: #fafbf6;
+	--fg: #2a2925;
+	--card-bg: #ffffff;
+	--card-fg: #2a2925;
+	--popover-bg: #ffffff;
+	--popover-fg: #2a2925;
+	--muted-bg: #f5f4f0;
+	--muted-fg: #6b6963;
+	--accent-bg: #edf3ee;
+	--accent-fg: #3b6044;
+
+	/* Sidebar — Light with sage active */
+	--sidebar-bg: #ffffff;
+	--sidebar-fg: #2a2925;
+	--sidebar-muted: #9c9a93;
+	--sidebar-accent: #edf3ee;
+	--sidebar-hover-bg: #dde9df;
+	--sidebar-hover-fg: #3b6044;
+
+	/* Interactive */
+	--border: #eaebe6;
+	--input-bg: #ffffff;
+	--ring: #5c9069;
+
+	/* Grid/canvas */
+	--grid-bg: #e9e2cd;
+	--grid-line: rgba(42, 41, 37, 0.06);
+
+	/* Toggle switches */
+	--toggle-knob: #ffffff;
+	--toggle-track-off: #d6d3cc;
+
+	/* Neutral badges */
+	--badge-neutral-bg: #f5f4f0;
+	--badge-neutral-fg: #4a4843;
+
+	/* Spinners */
+	--spinner-track: #d6d3cc;
+	--spinner-indicator: #2a2925;
+
+	/* Pop contrast (dark text on sage) */
+	--pop-contrast: #ffffff;
+
+	/* Layout */
+	--sidebar-width: 256px;
+}

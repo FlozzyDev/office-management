@@ -1,0 +1,1962 @@
+/* ============================================
+   Animations
+   ============================================
+
+   Keyframe animations and animation utility
+   classes for the admin application.
+
+   ============================================ */
+
+/* Sage pulsing border for selected place cards */
+@keyframes pulse-sage {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgba(92, 144, 105, 0.7);
+		border-color: rgb(92, 144, 105);
+	}
+	50% {
+		box-shadow: 0 0 0 6px rgba(92, 144, 105, 0);
+		border-color: rgb(74, 122, 85);
+	}
+}
+
+.animate-pulse-sage {
+	animation: pulse-sage 2s ease-in-out infinite;
+}
+
+/* Sage node glow for selection indicator */
+@keyframes sage-node-glow {
+	0%,
+	100% {
+		filter: drop-shadow(0 0 4px rgba(92, 144, 105, 0.6));
+	}
+	50% {
+		filter: drop-shadow(0 0 10px rgba(92, 144, 105, 0.9));
+	}
+}
+
+.animate-sage-node-glow {
+	animation: sage-node-glow 1.5s ease-in-out infinite;
+}
+
+/* Node travel animation */
+@keyframes sage-node-travel {
+	0% {
+		transform: translate(calc(var(--start-x) - var(--end-x)), calc(var(--start-y) - var(--end-y)));
+		opacity: 0.5;
+	}
+	100% {
+		transform: translate(0, 0);
+		opacity: 1;
+	}
+}
+
+/* Filter mode shake animation */
+@keyframes subtle-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	20% {
+		transform: translateX(-2px);
+	}
+	40% {
+		transform: translateX(2px);
+	}
+	60% {
+		transform: translateX(-2px);
+	}
+	80% {
+		transform: translateX(1px);
+	}
+}
+
+.filter-mode-shake {
+	animation: subtle-shake 0.4s ease-in-out;
+}
+
+/* Filter view transition */
+@keyframes filter-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.filter-view-enter {
+	animation: filter-fade-in 0.3s ease-out;
+}
+
+/* Card highlight animation (for ghost card navigation) */
+@keyframes card-highlight-pulse {
+	0% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(62, 138, 126, 0.7);
+	}
+	30% {
+		transform: scale(1.02);
+		box-shadow: 0 0 0 8px rgba(62, 138, 126, 0.3);
+	}
+	100% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(62, 138, 126, 0);
+	}
+}
+
+.card-highlight {
+	animation: card-highlight-pulse 1.5s ease-out;
+}
+
+/* One-shot gold "poof" on the CanvasToolbar's newly active tool button —
+   fires on EVERY tool change (toolbar click, hotkey, spacebar pan) so users
+   learn the toolbar reflects what's in their hand. */
+@keyframes tool-poof {
+	0% {
+		box-shadow: 0 0 0 0 rgba(218, 161, 74, 0.7);
+		background-color: rgba(218, 161, 74, 0.85);
+		transform: scale(1.3);
+	}
+	60% {
+		box-shadow: 0 0 0 10px rgba(218, 161, 74, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 14px rgba(218, 161, 74, 0);
+		transform: scale(1);
+	}
+}
+
+.tool-poof {
+	animation: tool-poof 0.5s ease-out;
+}
+
+/* Slide up animation for admin settings panel */
+@keyframes slide-up {
+	from {
+		opacity: 0;
+		transform: translateY(100%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-slide-up {
+	animation: slide-up 0.3s ease-out;
+}
+
+/* ============================================
+   Marketing-feel pass (2026-07)
+   ============================================ */
+
+/* Placed-element pop-in (ported from marketing) — overshoot spring. */
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: scale(0.2) translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.animate-pop {
+	animation: pop 0.4s cubic-bezier(0.2, 1.3, 0.5, 1);
+}
+
+/* Floating panel entrance (right side). Replaces the dead tailwindcss-animate
+   classes (that plugin was never registered in admin). */
+@keyframes panel-in-right {
+	from {
+		opacity: 0;
+		transform: translateX(16px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.animate-panel-in-right {
+	animation: panel-in-right 0.3s ease-out;
+}
+
+/* Onboarding step swap — soft fade-rise, slower than tab-pop-in so the
+   full-page content change reads as a scene transition, not a flicker.
+   Apply via key={currentStep}. */
+@keyframes onboarding-step-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.onboarding-step-in {
+	animation: onboarding-step-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* Campus-setup connector: the green vertical link "draws" downward when the
+   next slot reveals (transform-only). */
+@keyframes link-grow {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+
+.link-grow {
+	transform-origin: top;
+	animation: link-grow 0.3s ease-out;
+}
+
+/* Well Done celebration — three sage/amber motes bobbing gently around the
+   heading. Loops slowly; the reduced-motion clamp freezes them at rest. */
+@keyframes sparkle-bob {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+		opacity: 0.9;
+	}
+	50% {
+		transform: translateY(-10px) scale(1.25);
+		opacity: 0.45;
+	}
+}
+
+.sparkle-mote {
+	position: absolute;
+	border-radius: 9999px;
+	pointer-events: none;
+	animation: sparkle-bob 2.6s ease-in-out infinite;
+}
+
+/* Content swap on tab change — quick fade-rise. Apply via key={activeTab}. */
+@keyframes tab-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px) scale(0.995);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.tab-pop-in {
+	animation: tab-pop-in 0.16s ease-out;
+}
+
+/* Slow ambient glow drift for the /maps scene. transform-only = compositor
+   work only. Softness comes from the radial-gradient falloff — deliberately
+   no filter:blur (re-filtering a huge moving layer every frame is expensive). */
+@keyframes glow-drift-a {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	33% {
+		transform: translate3d(5vw, -4vh, 0) scale(1.08);
+	}
+	66% {
+		transform: translate3d(-3vw, 5vh, 0) scale(0.96);
+	}
+}
+
+@keyframes glow-drift-b {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	40% {
+		transform: translate3d(-5vw, 3vh, 0) scale(1.06);
+	}
+	70% {
+		transform: translate3d(4vw, -4vh, 0) scale(0.95);
+	}
+}
+
+.maps-glow {
+	position: absolute;
+	border-radius: 9999px;
+	pointer-events: none;
+	will-change: transform;
+}
+
+.maps-glow-sage {
+	top: -15%;
+	left: -10%;
+	width: 48vw;
+	height: 48vw;
+	background: radial-gradient(circle, rgba(92, 144, 105, 0.14), transparent 65%);
+	animation: glow-drift-a 70s ease-in-out infinite;
+}
+
+.maps-glow-amber {
+	bottom: -20%;
+	right: -12%;
+	width: 52vw;
+	height: 52vw;
+	background: radial-gradient(circle, rgba(218, 161, 74, 0.1), transparent 65%);
+	animation: glow-drift-b 90s ease-in-out infinite;
+}
+
+.maps-glow-grove {
+	top: 30%;
+	left: 55%;
+	width: 36vw;
+	height: 36vw;
+	background: radial-gradient(circle, rgba(111, 142, 114, 0.08), transparent 65%);
+	animation: glow-drift-a 55s ease-in-out infinite reverse;
+}
+
+/* Areas Draw-tool demo (feature-help card): a cursor clicks corner to
+   corner, the boundary draws itself (pathLength=100 dashoffset trick),
+   vertices pop at each click, and the closed shape fills sage. Static
+   markup = the completed area, so the reduced-motion clamp leaves a
+   finished diagram. Corner timeline matches segment lengths so the
+   cursor and the drawing line arrive at each corner together. */
+@keyframes area-draw-demo-outline {
+	0% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	70% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	90% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes area-draw-demo-fill {
+	0%,
+	70% {
+		opacity: 0;
+	}
+	80%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes area-draw-demo-cursor {
+	0% {
+		transform: translate(48px, 34px);
+		opacity: 0;
+	}
+	3% {
+		transform: translate(48px, 34px);
+		opacity: 1;
+	}
+	24% {
+		transform: translate(162px, 28px);
+	}
+	37% {
+		transform: translate(156px, 90px);
+	}
+	59% {
+		transform: translate(52px, 84px);
+	}
+	70% {
+		transform: translate(48px, 34px);
+		opacity: 1;
+	}
+	78% {
+		transform: translate(48px, 34px);
+		opacity: 0;
+	}
+	100% {
+		transform: translate(48px, 34px);
+		opacity: 0;
+	}
+}
+
+@keyframes area-draw-demo-v1 {
+	0% {
+		opacity: 0;
+	}
+	3%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes area-draw-demo-v2 {
+	0%,
+	23% {
+		opacity: 0;
+	}
+	26%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes area-draw-demo-v3 {
+	0%,
+	36% {
+		opacity: 0;
+	}
+	39%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes area-draw-demo-v4 {
+	0%,
+	58% {
+		opacity: 0;
+	}
+	61%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.area-draw-demo-outline {
+	animation: area-draw-demo-outline 4s linear infinite;
+}
+.area-draw-demo-fill {
+	animation: area-draw-demo-fill 4s ease-in-out infinite;
+}
+.area-draw-demo-cursor {
+	animation: area-draw-demo-cursor 4s linear infinite;
+}
+.area-draw-demo-v1 {
+	animation: area-draw-demo-v1 4s linear infinite;
+}
+.area-draw-demo-v2 {
+	animation: area-draw-demo-v2 4s linear infinite;
+}
+.area-draw-demo-v3 {
+	animation: area-draw-demo-v3 4s linear infinite;
+}
+.area-draw-demo-v4 {
+	animation: area-draw-demo-v4 4s linear infinite;
+}
+
+/* Areas Fill-tool demo (feature-help card): the cursor clicks inside a
+   walled room, a pulse ring fires, and a sage flood grows from the click
+   point — clipped to the room so it stops at the walls — then the created
+   dashed boundary pops in. Static markup = flooded room + boundary. */
+@keyframes area-fill-demo-cursor {
+	0% {
+		transform: translate(56px, 38px);
+		opacity: 0;
+	}
+	8% {
+		opacity: 1;
+	}
+	30% {
+		transform: translate(80px, 60px);
+		opacity: 1;
+	}
+	72% {
+		transform: translate(80px, 60px);
+		opacity: 1;
+	}
+	80%,
+	100% {
+		transform: translate(80px, 60px);
+		opacity: 0;
+	}
+}
+
+@keyframes area-fill-demo-pulse {
+	0%,
+	32% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	36% {
+		opacity: 0.9;
+	}
+	48%,
+	100% {
+		transform: scale(2.4);
+		opacity: 0;
+	}
+}
+
+@keyframes area-fill-demo-flood {
+	0%,
+	34% {
+		transform: scale(0);
+		opacity: 1;
+	}
+	64% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	90% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+@keyframes area-fill-demo-boundary {
+	0%,
+	62% {
+		opacity: 0;
+	}
+	70%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.area-fill-demo-cursor {
+	animation: area-fill-demo-cursor 4s ease-in-out infinite;
+}
+.area-fill-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: area-fill-demo-pulse 4s ease-out infinite;
+}
+.area-fill-demo-flood {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: area-fill-demo-flood 4s ease-in-out infinite;
+}
+.area-fill-demo-boundary {
+	animation: area-fill-demo-boundary 4s ease-in-out infinite;
+}
+
+/* ── Feature-help tool demos ────────────────────────────────────────────
+   One block per demo, all 4s loops. Shared grammar: sage cursor dot,
+   click pulse rings, elements draw/pop/flood on a timeline, everything
+   fades at 100% so the loop restarts clean. Static markup = the
+   completed diagram (reduced-motion clamp shows a finished still). */
+
+/* Upload Floorplan: sheet drops into the dashed zone and settles. */
+@keyframes upload-fp-demo-zone {
+	0% {
+		opacity: 0;
+	}
+	5%,
+	45% {
+		opacity: 1;
+	}
+	55%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes upload-fp-demo-sheet {
+	0%,
+	10% {
+		transform: translateY(-26px);
+		opacity: 0;
+	}
+	16% {
+		opacity: 1;
+	}
+	38% {
+		transform: translateY(0);
+	}
+	43% {
+		transform: translateY(2px);
+	}
+	48% {
+		transform: translateY(0);
+	}
+	90% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(0);
+		opacity: 0;
+	}
+}
+
+.upload-fp-demo-zone {
+	animation: upload-fp-demo-zone 4s ease-in-out infinite;
+}
+.upload-fp-demo-sheet {
+	animation: upload-fp-demo-sheet 4s ease-in-out infinite;
+}
+
+/* Exterior walls: the cursor CLICKS corner to corner and each wall segment
+   snaps in right AFTER the click — walls form BETWEEN clicked points (the
+   pen places vertices; it does not freehand-draw, which is what the old
+   continuous-draw animation misleadingly suggested). The cursor dips
+   (scale) at each click. 6s loop. */
+@keyframes ext-walls-demo-seg1 {
+	0%,
+	24% {
+		stroke-dashoffset: 100;
+		opacity: 0;
+	}
+	24.1% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	30%,
+	90% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-seg2 {
+	0%,
+	42% {
+		stroke-dashoffset: 100;
+		opacity: 0;
+	}
+	42.1% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	48%,
+	90% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-seg3 {
+	0%,
+	60% {
+		stroke-dashoffset: 100;
+		opacity: 0;
+	}
+	60.1% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	66%,
+	90% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-seg4 {
+	0%,
+	78% {
+		stroke-dashoffset: 100;
+		opacity: 0;
+	}
+	78.1% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	84%,
+	90% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-cursor {
+	0% {
+		transform: translate(52px, 32px) scale(1);
+		opacity: 0;
+	}
+	3% {
+		transform: translate(52px, 32px) scale(1);
+		opacity: 1;
+	}
+	5% {
+		transform: translate(52px, 32px) scale(0.65);
+	}
+	7% {
+		transform: translate(52px, 32px) scale(1);
+	}
+	22% {
+		transform: translate(156px, 32px) scale(1);
+	}
+	24% {
+		transform: translate(156px, 32px) scale(0.65);
+	}
+	26% {
+		transform: translate(156px, 32px) scale(1);
+	}
+	40% {
+		transform: translate(156px, 88px) scale(1);
+	}
+	42% {
+		transform: translate(156px, 88px) scale(0.65);
+	}
+	44% {
+		transform: translate(156px, 88px) scale(1);
+	}
+	58% {
+		transform: translate(52px, 88px) scale(1);
+	}
+	60% {
+		transform: translate(52px, 88px) scale(0.65);
+	}
+	62% {
+		transform: translate(52px, 88px) scale(1);
+	}
+	76% {
+		transform: translate(52px, 32px) scale(1);
+	}
+	78% {
+		transform: translate(52px, 32px) scale(0.65);
+	}
+	80% {
+		transform: translate(52px, 32px) scale(1);
+		opacity: 1;
+	}
+	86%,
+	100% {
+		transform: translate(52px, 32px) scale(1);
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-v1 {
+	0%,
+	4% {
+		opacity: 0;
+	}
+	5%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-v2 {
+	0%,
+	23% {
+		opacity: 0;
+	}
+	24%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-v3 {
+	0%,
+	41% {
+		opacity: 0;
+	}
+	42%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-v4 {
+	0%,
+	59% {
+		opacity: 0;
+	}
+	60%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes ext-walls-demo-close-pulse {
+	0%,
+	78% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	82% {
+		opacity: 0.9;
+	}
+	90%,
+	100% {
+		transform: scale(2.2);
+		opacity: 0;
+	}
+}
+
+.ext-walls-demo-seg1 {
+	animation: ext-walls-demo-seg1 6s linear infinite;
+}
+.ext-walls-demo-seg2 {
+	animation: ext-walls-demo-seg2 6s linear infinite;
+}
+.ext-walls-demo-seg3 {
+	animation: ext-walls-demo-seg3 6s linear infinite;
+}
+.ext-walls-demo-seg4 {
+	animation: ext-walls-demo-seg4 6s linear infinite;
+}
+.ext-walls-demo-cursor {
+	animation: ext-walls-demo-cursor 6s linear infinite;
+}
+.ext-walls-demo-v1 {
+	animation: ext-walls-demo-v1 6s linear infinite;
+}
+.ext-walls-demo-v2 {
+	animation: ext-walls-demo-v2 6s linear infinite;
+}
+.ext-walls-demo-v3 {
+	animation: ext-walls-demo-v3 6s linear infinite;
+}
+.ext-walls-demo-v4 {
+	animation: ext-walls-demo-v4 6s linear infinite;
+}
+.ext-walls-demo-close-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: ext-walls-demo-close-pulse 6s ease-out infinite;
+}
+
+/* Interior walls: same click-then-form mechanic as the exterior demo —
+   the cursor clicks both ends and the thinner wall snaps in BETWEEN the
+   clicked points, attaching to the exterior shell. 6s loop. */
+@keyframes int-walls-demo-seg1 {
+	0%,
+	26% {
+		stroke-dashoffset: 100;
+		opacity: 0;
+	}
+	26.1% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	32%,
+	90% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes int-walls-demo-seg2 {
+	0%,
+	66% {
+		stroke-dashoffset: 100;
+		opacity: 0;
+	}
+	66.1% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	72%,
+	90% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes int-walls-demo-cursor {
+	0% {
+		transform: translate(104px, 32px) scale(1);
+		opacity: 0;
+	}
+	4% {
+		transform: translate(104px, 32px) scale(1);
+		opacity: 1;
+	}
+	6% {
+		transform: translate(104px, 32px) scale(0.65);
+	}
+	8% {
+		transform: translate(104px, 32px) scale(1);
+	}
+	24% {
+		transform: translate(104px, 88px) scale(1);
+	}
+	26% {
+		transform: translate(104px, 88px) scale(0.65);
+	}
+	28% {
+		transform: translate(104px, 88px) scale(1);
+		opacity: 1;
+	}
+	34% {
+		transform: translate(104px, 88px) scale(1);
+		opacity: 0;
+	}
+	40% {
+		transform: translate(104px, 60px) scale(1);
+		opacity: 0;
+	}
+	44% {
+		transform: translate(104px, 60px) scale(1);
+		opacity: 1;
+	}
+	46% {
+		transform: translate(104px, 60px) scale(0.65);
+	}
+	48% {
+		transform: translate(104px, 60px) scale(1);
+	}
+	64% {
+		transform: translate(156px, 60px) scale(1);
+	}
+	66% {
+		transform: translate(156px, 60px) scale(0.65);
+	}
+	68% {
+		transform: translate(156px, 60px) scale(1);
+		opacity: 1;
+	}
+	74%,
+	100% {
+		transform: translate(156px, 60px) scale(1);
+		opacity: 0;
+	}
+}
+
+@keyframes int-walls-demo-v1 {
+	0%,
+	5% {
+		opacity: 0;
+	}
+	6%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes int-walls-demo-v2 {
+	0%,
+	25% {
+		opacity: 0;
+	}
+	26%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes int-walls-demo-v3 {
+	0%,
+	45% {
+		opacity: 0;
+	}
+	46%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes int-walls-demo-v4 {
+	0%,
+	65% {
+		opacity: 0;
+	}
+	66%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.int-walls-demo-seg1 {
+	animation: int-walls-demo-seg1 6s linear infinite;
+}
+.int-walls-demo-seg2 {
+	animation: int-walls-demo-seg2 6s linear infinite;
+}
+.int-walls-demo-cursor {
+	animation: int-walls-demo-cursor 6s linear infinite;
+}
+.int-walls-demo-v1 {
+	animation: int-walls-demo-v1 6s linear infinite;
+}
+.int-walls-demo-v2 {
+	animation: int-walls-demo-v2 6s linear infinite;
+}
+.int-walls-demo-v3 {
+	animation: int-walls-demo-v3 6s linear infinite;
+}
+.int-walls-demo-v4 {
+	animation: int-walls-demo-v4 6s linear infinite;
+}
+
+/* Doors: cursor to the wall, click, amber pill pops on. */
+@keyframes doors-demo-cursor {
+	0% {
+		transform: translate(140px, 42px);
+		opacity: 0;
+	}
+	6% {
+		opacity: 1;
+	}
+	30%,
+	74% {
+		transform: translate(104px, 60px);
+		opacity: 1;
+	}
+	82%,
+	100% {
+		transform: translate(104px, 60px);
+		opacity: 0;
+	}
+}
+
+@keyframes doors-demo-pulse {
+	0%,
+	32% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	36% {
+		opacity: 0.9;
+	}
+	46%,
+	100% {
+		transform: scale(2.4);
+		opacity: 0;
+	}
+}
+
+@keyframes doors-demo-door {
+	0%,
+	34% {
+		transform: scale(0);
+		opacity: 1;
+	}
+	44% {
+		transform: scale(1.15);
+	}
+	50%,
+	90% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+.doors-demo-cursor {
+	animation: doors-demo-cursor 4s ease-in-out infinite;
+}
+.doors-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: doors-demo-pulse 4s ease-out infinite;
+}
+.doors-demo-door {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: doors-demo-door 4s ease-in-out infinite;
+}
+
+/* Windows: press on the wall, drag along it — the glass strip stretches
+   with the cursor (scaleX from the anchor end). */
+@keyframes windows-demo-cursor {
+	0% {
+		transform: translate(76px, 18px);
+		opacity: 0;
+	}
+	6% {
+		opacity: 1;
+	}
+	26% {
+		transform: translate(76px, 32px);
+	}
+	32% {
+		transform: translate(76px, 32px);
+	}
+	58%,
+	74% {
+		transform: translate(136px, 32px);
+		opacity: 1;
+	}
+	82%,
+	100% {
+		transform: translate(136px, 32px);
+		opacity: 0;
+	}
+}
+
+@keyframes windows-demo-pulse {
+	0%,
+	27% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	31% {
+		opacity: 0.9;
+	}
+	41%,
+	100% {
+		transform: scale(2.2);
+		opacity: 0;
+	}
+}
+
+@keyframes windows-demo-glass {
+	0%,
+	30% {
+		transform: scaleX(0);
+		opacity: 1;
+	}
+	58%,
+	90% {
+		transform: scaleX(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scaleX(1);
+		opacity: 0;
+	}
+}
+
+.windows-demo-cursor {
+	animation: windows-demo-cursor 4s ease-in-out infinite;
+}
+.windows-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: windows-demo-pulse 4s ease-out infinite;
+}
+.windows-demo-glass {
+	transform-box: fill-box;
+	transform-origin: left center;
+	animation: windows-demo-glass 4s linear infinite;
+}
+
+/* Wall filler: mini pen outline around the gap, then the wall-colored
+   patch fades in and the pen marks melt away — gap sealed. */
+@keyframes filler-demo-outline {
+	0% {
+		stroke-dashoffset: 100;
+		opacity: 0;
+	}
+	8% {
+		stroke-dashoffset: 100;
+		opacity: 1;
+	}
+	40%,
+	56% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	64%,
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes filler-demo-v1 {
+	0%,
+	6% {
+		opacity: 0;
+	}
+	9%,
+	56% {
+		opacity: 1;
+	}
+	64%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes filler-demo-v2 {
+	0%,
+	17% {
+		opacity: 0;
+	}
+	20%,
+	56% {
+		opacity: 1;
+	}
+	64%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes filler-demo-v3 {
+	0%,
+	22% {
+		opacity: 0;
+	}
+	25%,
+	56% {
+		opacity: 1;
+	}
+	64%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes filler-demo-v4 {
+	0%,
+	33% {
+		opacity: 0;
+	}
+	36%,
+	56% {
+		opacity: 1;
+	}
+	64%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes filler-demo-patch {
+	0%,
+	42% {
+		opacity: 0;
+	}
+	52%,
+	92% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes filler-demo-cursor {
+	0% {
+		transform: translate(104px, 32px);
+		opacity: 0;
+	}
+	5% {
+		transform: translate(104px, 32px);
+		opacity: 1;
+	}
+	19% {
+		transform: translate(156px, 32px);
+	}
+	24% {
+		transform: translate(156px, 60px);
+	}
+	35% {
+		transform: translate(104px, 60px);
+	}
+	40% {
+		transform: translate(104px, 32px);
+		opacity: 1;
+	}
+	48%,
+	100% {
+		transform: translate(104px, 32px);
+		opacity: 0;
+	}
+}
+
+.filler-demo-outline {
+	animation: filler-demo-outline 4s linear infinite;
+}
+.filler-demo-v1 {
+	animation: filler-demo-v1 4s linear infinite;
+}
+.filler-demo-v2 {
+	animation: filler-demo-v2 4s linear infinite;
+}
+.filler-demo-v3 {
+	animation: filler-demo-v3 4s linear infinite;
+}
+.filler-demo-v4 {
+	animation: filler-demo-v4 4s linear infinite;
+}
+.filler-demo-patch {
+	animation: filler-demo-patch 4s ease-in-out infinite;
+}
+.filler-demo-cursor {
+	animation: filler-demo-cursor 4s linear infinite;
+}
+
+/* Floor generate: spark at the center, white floor floods to the walls. */
+@keyframes floor-gen-demo-pulse {
+	0%,
+	18% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	22% {
+		opacity: 0.9;
+	}
+	32%,
+	100% {
+		transform: scale(2.4);
+		opacity: 0;
+	}
+}
+
+@keyframes floor-gen-demo-flood {
+	0%,
+	24% {
+		transform: scale(0);
+		opacity: 1;
+	}
+	58%,
+	90% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+.floor-gen-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: floor-gen-demo-pulse 4s ease-out infinite;
+}
+.floor-gen-demo-flood {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: floor-gen-demo-flood 4s ease-in-out infinite;
+}
+
+/* Floor texture: cursor clicks the wood swatch, the floor re-tints and
+   the selection ring hops from the white swatch to the wood one. */
+@keyframes floor-tex-demo-cursor {
+	0% {
+		transform: translate(78px, 108px);
+		opacity: 0;
+	}
+	6% {
+		opacity: 1;
+	}
+	28%,
+	70% {
+		transform: translate(104px, 94px);
+		opacity: 1;
+	}
+	78%,
+	100% {
+		transform: translate(104px, 94px);
+		opacity: 0;
+	}
+}
+
+@keyframes floor-tex-demo-pulse {
+	0%,
+	29% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	33% {
+		opacity: 0.9;
+	}
+	43%,
+	100% {
+		transform: scale(2.2);
+		opacity: 0;
+	}
+}
+
+@keyframes floor-tex-demo-wood {
+	0%,
+	36% {
+		opacity: 0;
+	}
+	48%,
+	92% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes floor-tex-demo-ring-white {
+	0%,
+	38% {
+		opacity: 1;
+	}
+	46%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes floor-tex-demo-ring-wood {
+	0%,
+	40% {
+		opacity: 0;
+	}
+	48%,
+	92% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.floor-tex-demo-cursor {
+	animation: floor-tex-demo-cursor 4s ease-in-out infinite;
+}
+.floor-tex-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: floor-tex-demo-pulse 4s ease-out infinite;
+}
+.floor-tex-demo-wood {
+	animation: floor-tex-demo-wood 4s ease-in-out infinite;
+}
+.floor-tex-demo-ring-white {
+	animation: floor-tex-demo-ring-white 4s linear infinite;
+}
+.floor-tex-demo-ring-wood {
+	animation: floor-tex-demo-ring-wood 4s linear infinite;
+}
+
+/* Design icons: click → icon tile pops (placement-pop feel), name label
+   fades in underneath. */
+@keyframes design-icons-demo-cursor {
+	0% {
+		transform: translate(140px, 90px);
+		opacity: 0;
+	}
+	6% {
+		opacity: 1;
+	}
+	30%,
+	70% {
+		transform: translate(104px, 50px);
+		opacity: 1;
+	}
+	78%,
+	100% {
+		transform: translate(104px, 50px);
+		opacity: 0;
+	}
+}
+
+@keyframes design-icons-demo-pulse {
+	0%,
+	31% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	35% {
+		opacity: 0.9;
+	}
+	45%,
+	100% {
+		transform: scale(2.2);
+		opacity: 0;
+	}
+}
+
+@keyframes design-icons-demo-icon {
+	0%,
+	35% {
+		transform: scale(0);
+		opacity: 1;
+	}
+	45% {
+		transform: scale(1.12);
+	}
+	51%,
+	90% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+@keyframes design-icons-demo-label {
+	0%,
+	55% {
+		opacity: 0;
+	}
+	64%,
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.design-icons-demo-cursor {
+	animation: design-icons-demo-cursor 4s ease-in-out infinite;
+}
+.design-icons-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: design-icons-demo-pulse 4s ease-out infinite;
+}
+.design-icons-demo-icon {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: design-icons-demo-icon 4s ease-in-out infinite;
+}
+.design-icons-demo-label {
+	animation: design-icons-demo-label 4s ease-in-out infinite;
+}
+
+/* Design objects: click → couch pops in (real asset palette). */
+@keyframes design-objects-demo-cursor {
+	0% {
+		transform: translate(150px, 92px);
+		opacity: 0;
+	}
+	6% {
+		opacity: 1;
+	}
+	30%,
+	70% {
+		transform: translate(104px, 59px);
+		opacity: 1;
+	}
+	78%,
+	100% {
+		transform: translate(104px, 59px);
+		opacity: 0;
+	}
+}
+
+@keyframes design-objects-demo-pulse {
+	0%,
+	31% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	35% {
+		opacity: 0.9;
+	}
+	45%,
+	100% {
+		transform: scale(2.2);
+		opacity: 0;
+	}
+}
+
+@keyframes design-objects-demo-couch {
+	0%,
+	35% {
+		transform: scale(0);
+		opacity: 1;
+	}
+	45% {
+		transform: scale(1.12);
+	}
+	51%,
+	90% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+.design-objects-demo-cursor {
+	animation: design-objects-demo-cursor 4s ease-in-out infinite;
+}
+.design-objects-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: design-objects-demo-pulse 4s ease-out infinite;
+}
+.design-objects-demo-couch {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: design-objects-demo-couch 4s ease-in-out infinite;
+}
+
+/* Design labels: click → pill pops, then the text "types" out — a white
+   cover shrinks right-to-left in steps(10) to reveal the label. */
+@keyframes design-labels-demo-cursor {
+	0% {
+		transform: translate(148px, 92px);
+		opacity: 0;
+	}
+	6% {
+		opacity: 1;
+	}
+	28%,
+	66% {
+		transform: translate(104px, 59px);
+		opacity: 1;
+	}
+	74%,
+	100% {
+		transform: translate(104px, 59px);
+		opacity: 0;
+	}
+}
+
+@keyframes design-labels-demo-pulse {
+	0%,
+	29% {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+	33% {
+		opacity: 0.9;
+	}
+	43%,
+	100% {
+		transform: scale(2.2);
+		opacity: 0;
+	}
+}
+
+@keyframes design-labels-demo-pill {
+	0%,
+	32% {
+		transform: scale(0);
+		opacity: 1;
+	}
+	40% {
+		transform: scale(1.08);
+	}
+	45%,
+	90% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+@keyframes design-labels-demo-cover {
+	0%,
+	45% {
+		transform: scaleX(1);
+	}
+	72%,
+	100% {
+		transform: scaleX(0);
+	}
+}
+
+.design-labels-demo-cursor {
+	animation: design-labels-demo-cursor 4s ease-in-out infinite;
+}
+.design-labels-demo-pulse {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: design-labels-demo-pulse 4s ease-out infinite;
+}
+.design-labels-demo-pill {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: design-labels-demo-pill 4s ease-in-out infinite;
+}
+.design-labels-demo-cover {
+	transform-box: fill-box;
+	transform-origin: right center;
+	animation: design-labels-demo-cover 4s steps(10, end) infinite;
+}
+
+/* /maps → floor map: the tree dives toward the clicked card. */
+@keyframes maps-zoom-exit {
+	to {
+		transform: scale(1.85);
+		opacity: 0;
+	}
+}
+
+.maps-zoom-exit {
+	animation: maps-zoom-exit 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+	pointer-events: none;
+}
+
+/* ============================================
+   Space placeholder art (SpacePlaceholderArt)
+   ============================================
+
+   Idle garnish for the space-details hero illustrations. Every scene's
+   static markup is the complete diagram — these loops only add life
+   (steam, blinks, bobs), so the reduced-motion clamp below freezes each
+   scene into a finished illustration. */
+
+@keyframes space-art-steam {
+	0% {
+		transform: translateY(0);
+		opacity: 0.7;
+	}
+	70% {
+		opacity: 0.5;
+	}
+	100% {
+		transform: translateY(-9px);
+		opacity: 0;
+	}
+}
+.space-art-steam {
+	animation: space-art-steam 2.6s ease-out infinite;
+}
+.space-art-steam-late {
+	animation: space-art-steam 2.6s ease-out 1.3s infinite;
+}
+
+@keyframes space-art-blink {
+	0%,
+	91%,
+	97%,
+	100% {
+		transform: scaleY(1);
+	}
+	94% {
+		transform: scaleY(0.12);
+	}
+}
+.space-art-blink {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: space-art-blink 5.5s linear infinite;
+}
+
+@keyframes space-art-bob {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-4px);
+	}
+}
+.space-art-bob {
+	animation: space-art-bob 3.8s ease-in-out infinite;
+}
+.space-art-bob-late {
+	animation: space-art-bob 3.8s ease-in-out 1.9s infinite;
+}
+
+@keyframes space-art-clock-hand {
+	to {
+		transform: rotate(360deg);
+	}
+}
+.space-art-clock-hand {
+	animation: space-art-clock-hand 45s linear infinite;
+}
+
+@keyframes space-art-glow-pulse {
+	0%,
+	100% {
+		opacity: 0.55;
+	}
+	50% {
+		opacity: 0.85;
+	}
+}
+.space-art-glow-pulse {
+	animation: space-art-glow-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes space-art-hop {
+	0%,
+	86%,
+	94%,
+	100% {
+		transform: translateY(0);
+	}
+	90% {
+		transform: translateY(-5px);
+	}
+}
+.space-art-hop {
+	animation: space-art-hop 4.6s ease-in-out infinite;
+}
+
+@keyframes space-art-sway {
+	0%,
+	100% {
+		transform: rotate(-1.6deg);
+	}
+	50% {
+		transform: rotate(1.6deg);
+	}
+}
+.space-art-sway {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation: space-art-sway 5.2s ease-in-out infinite;
+}
+
+@keyframes space-art-shimmer {
+	0%,
+	100% {
+		opacity: 0.55;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+.space-art-shimmer {
+	animation: space-art-shimmer 4s ease-in-out infinite;
+}
+
+/* ============================================
+   Check-in nudge (Space Timeline)
+   ============================================
+
+   Playful "you can check in now!" affordance: the button gently rocks
+   back and forth while little stars pop off it. Stars read their travel
+   vector from --star-x/--star-y set inline per star. Both freeze under
+   the global reduced-motion clamp below (stars freeze at opacity 0).
+
+   ============================================ */
+@keyframes checkin-dance {
+	0%,
+	55%,
+	100% {
+		transform: rotate(0deg) translateX(0);
+	}
+	10% {
+		transform: rotate(-4deg) translateX(-1px);
+	}
+	20% {
+		transform: rotate(4deg) translateX(1px);
+	}
+	30% {
+		transform: rotate(-3deg) translateX(-1px);
+	}
+	40% {
+		transform: rotate(3deg) translateX(1px);
+	}
+	50% {
+		transform: rotate(-1deg) translateX(0);
+	}
+}
+
+.checkin-dance {
+	animation: checkin-dance 2.4s ease-in-out infinite;
+	transform-origin: 50% 80%;
+}
+
+@keyframes checkin-star {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) scale(0.4) rotate(0deg);
+	}
+	25% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--star-x, 0px), var(--star-y, -10px)) scale(1.1) rotate(45deg);
+	}
+}
+
+.checkin-star {
+	position: absolute;
+	pointer-events: none;
+	animation: checkin-star 1.8s ease-out infinite;
+}
+
+/* ============================================
+   Reduced motion
+   ============================================
+
+   Clamp all decorative animation/transition to a single frame. Drifting
+   glows freeze at their 0% frame (static glow blobs — marketing parity);
+   pop-ins simply appear. Loading spinners are exempt — a frozen spinner
+   reads as "hung". JS-driven PIXI tweens are gated separately via
+   prefersReducedMotion() in lib/utils.ts.
+
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.animate-spin {
+		animation-duration: 1s !important;
+		animation-iteration-count: infinite !important;
+	}
+}

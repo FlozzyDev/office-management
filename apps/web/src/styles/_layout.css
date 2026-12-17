@@ -1,0 +1,13 @@
+/* ============================================
+   Admin Layout
+   ============================================
+
+   Grid layout for the admin shell with sidebar.
+
+   ============================================ */
+
+.admin-layout {
+	display: grid;
+	grid-template-columns: var(--sidebar-width) 1fr;
+	min-height: 100vh;
+}
